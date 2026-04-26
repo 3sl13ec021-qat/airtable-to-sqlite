@@ -1,0 +1,2 @@
+API_KEY = "patqHQjWROA1zgYNC.0ce06be22fadc6bdd4c08ba5d12e34778c197ce6aa9f9b764e066f1e9731d387"
+BASE_ID = "appXpuKhw9O5lWLGm"
