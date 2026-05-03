@@ -53,7 +53,7 @@ for record in users:
     INSERT OR REPLACE INTO users (id, name, email)
     VALUES (?, ?, ?)
     """, (
-        record["id"],
+        fields.get("Id"),
         fields.get("Name"),
         fields.get("Email")
     ))
@@ -67,17 +67,18 @@ for record in orders:
     if not fields.get("amount"):
         continue
 
-    print("Inserting Order:", record["id"])
+    print("Inserting Order:", fields.get("order_id"))
 
-    # Linked field returns list
-    user_link = fields.get("User_id")
-    user_id = user_link[0] if user_link else None
+    order_id = fields.get("order_id")
+    user_id = fields.get("User_Id_Lookup", [None])[0]
+
+    print(order_id, user_id)
 
     cursor.execute("""
     INSERT OR REPLACE INTO orders_u (order_id, user_id, amount, status)
     VALUES (?, ?, ?, ?)
     """, (
-        record["id"],
+        fields.get("order_id"),
         user_id,
         float(fields.get("amount", 0)), 
         fields.get("Status")
